@@ -1,5 +1,5 @@
 const useragent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-const ignored = /(?:googletagmanager|doubleclick|magsrv|trafficjunky|hentaitracking|\/ads?\/|\/preview\.|\/trailer\.|beacon|analytics)/i;
+const ignored = /(?:googletagmanager|doubleclick|magsrv|trafficjunky|hentaitracking|\/ads?\/|\/candyai\/|\/preview\.|\/trailer\.|beacon|analytics)/i;
 
 function decode(value) { return String(value || '').replace(/\\u002[fF]|\\\//g, '/').replace(/\\u0026/g, '&').replace(/&(?:amp|#0*38|#x26);/gi, '&').replace(/&quot;|&#0*34;/gi, '"').replace(/&#(?:39|x27);|&apos;/gi, "'").replace(/&#(?:8211|8212);|&(?:ndash|mdash);/gi, '-').replace(/&nbsp;/gi, ' '); }
 function origin(url) { return String(url).match(/^https?:\/\/[^/]+/i)?.[0] || ''; }
