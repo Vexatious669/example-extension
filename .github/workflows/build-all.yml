@@ -24,6 +24,11 @@ env:
     feat/provider-hentaiv
     feat/provider-animeidhentai
     feat/provider-hentaihaven
+    feat/provider-hentaiastra
+    feat/provider-hentaimoon
+    feat/provider-hentaiworld
+    feat/provider-hentaigasm
+    feat/provider-watchhentai
 
 jobs:
   list-branches:
@@ -126,6 +131,16 @@ jobs:
         working-directory: scraper
         run: node build.mjs
 
+      - name: Test provider extraction
+        if: steps.check.outputs.has_build == 'true'
+        working-directory: scraper
+        run: npm run test --if-present
+
+      - name: Verify component runtime
+        if: steps.check.outputs.has_build == 'true'
+        working-directory: scraper
+        run: npm run verify --if-present
+
       - name: Verify provider contract
         if: steps.check.outputs.has_build == 'true'
         working-directory: scraper
@@ -174,6 +189,41 @@ jobs:
         with:
           name: ${{ steps.artifact.outputs.name }}
           path: scraper/*.wasm
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 7
+
+  rust:
+    name: Rust ${{ matrix.provider }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        provider: [hentaiastra, hentaihaven, hentaimoon, hentaiworld, hentaigasm, watchhentai]
+
+    steps:
+      - name: Checkout provider branch
+        uses: actions/checkout@v5
+        with:
+          ref: feat/provider-${{ matrix.provider }}
+
+      - name: Install WASM target
+        run: rustup target add wasm32-wasip2
+
+      - name: Test Rust extraction
+        run: cargo test --lib
+
+      - name: Build Rust component
+        run: cargo build --release --target wasm32-wasip2
+
+      - name: Upload Rust component
+        uses: actions/upload-artifact@v4
+        with:
+          name: feat-provider-${{ matrix.provider }}-rust-wasm
+          path: target/wasm32-wasip2/release/*_provider.wasm
           if-no-files-found: error
           compression-level: 6
           retention-days: 7
