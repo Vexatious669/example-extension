@@ -1,9 +1,9 @@
 {
-  "id": "hentaimoon",
-  "name": "hentaimoon",
-  "base": "https://hentai-moon.com",
-  "search": ["/search/{query}/", "/search/?q={query}"],
-  "pages": ["/videos/"],
-  "fixture": "/videos/123/sample-title-ep-2/",
-  "hosts": ["hentai-moon.com"]
+  "id": "hentaiworld",
+  "name": "hentaiworld",
+  "base": "https://hentaiworld.tv",
+  "search": ["/search?q={query}"],
+  "pages": ["/videos/", "/series/", "/hentai-videos/"],
+  "fixture": "/videos/sample-title-episode-2",
+  "hosts": ["hentaiworld.tv", "cdn.hentaiworld.tv"]
 }
