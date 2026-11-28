@@ -46,6 +46,18 @@ Inline reference:
 
 ## Build
 
+### Browser-backed providers
+
+| provider | branch | extraction |
+|---|---|---|
+| hentaiastra.com | `feat/provider-hentaiastra` | `?watch=1`, `data-watch` player URLs |
+
+These branches use the existing `browser-fetch(origin, request)` host import before an HTTP fallback. The ABI does not expose JavaScript evaluation, waits, or DOM access; rendering and clearance depend on the host implementation. Challenges, missing episodes, and transport errors are logged and return an empty server list. No clearance cookies or credentials are embedded.
+
+`scraper/src/provider.json` selects the provider, while `scraper/src/engine.js` handles title/episode matching and bounded extraction. Run `npm test`, `npm run build`, and `npm run verify` inside `scraper`. The last command instantiates the compiled component with fixture host imports and checks the ABI and source extraction. Direct media uses `hls` or `mp4`; unresolved player iframes use `embed`, which requires host support and is not a claim of direct playback.
+
+`src/lib.rs` exports the same WIT interface using a native Rust fallback scraper in `src/scraper.rs`, sharing the provider configuration. Rust does not execute JavaScript: the two build paths are alternatives, not an invented JS host import. Run `cargo test --lib` and `cargo build --release --target wasm32-wasip2` to verify the Rust component. CI artifacts continue to use the established JS component build.
+
 Each provider branch contains `scraper/build.mjs` (and `build.sh`/`build.bat` helpers). To build a provider manually:
 
 ```bash
