@@ -1,9 +1,9 @@
 {
-  "id": "hentaihaven",
-  "name": "hentaihaven",
-  "base": "https://hentaihaven.xxx",
-  "search": ["/search/?q={query}", "/?s={query}"],
-  "pages": ["/watch/"],
-  "fixture": "/watch/sample-title/episode-2/",
-  "hosts": ["hentaihaven.xxx", "octopusmanifest.org", "coverlanyvd.org"]
+  "id": "hentaimoon",
+  "name": "hentaimoon",
+  "base": "https://hentai-moon.com",
+  "search": ["/search/{query}/", "/search/?q={query}"],
+  "pages": ["/videos/"],
+  "fixture": "/videos/123/sample-title-ep-2/",
+  "hosts": ["hentai-moon.com"]
 }
