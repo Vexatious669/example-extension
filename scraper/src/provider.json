@@ -1,9 +1,9 @@
 {
-  "id": "hentaiworld",
-  "name": "hentaiworld",
-  "base": "https://hentaiworld.tv",
-  "search": ["/search?q={query}"],
-  "pages": ["/videos/", "/series/", "/hentai-videos/"],
-  "fixture": "/videos/sample-title-episode-2",
-  "hosts": ["hentaiworld.tv", "cdn.hentaiworld.tv"]
+  "id": "hentaigasm",
+  "name": "hentaigasm",
+  "base": "https://hentaigasm.com",
+  "search": ["/?s={query}"],
+  "pages": ["-subbed", "-dubbed", "-episode-"],
+  "fixture": "/sample-title-2-subbed/",
+  "hosts": ["hentaigasm.com", "hgasm1.com", "hgasm3.com"]
 }
