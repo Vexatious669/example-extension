@@ -1,10 +1,9 @@
 {
-  "id": "hentaiastra",
-  "name": "hentaiastra",
-  "base": "https://hentaiastra.com",
-  "search": ["/?s={query}"],
-  "pages": ["/series/", "-episode-"],
-  "fixture": "/sample-title-episode-2/",
-  "hosts": ["hentaiastra.com", "hentaized.com", "hgcloud.to", "player.abyssplayer.com", "mega.nz", "voe.sx", "playmogo.com"],
-  "watch": true
+  "id": "hentaihaven",
+  "name": "hentaihaven",
+  "base": "https://hentaihaven.xxx",
+  "search": ["/search/?q={query}", "/?s={query}"],
+  "pages": ["/watch/"],
+  "fixture": "/watch/sample-title/episode-2/",
+  "hosts": ["hentaihaven.xxx", "octopusmanifest.org", "coverlanyvd.org"]
 }
