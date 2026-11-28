@@ -55,6 +55,7 @@ Inline reference:
 | hentai-moon.com | `feat/provider-hentaimoon` | `/search/{query}/`, KVS `video_url` and alternative quality URLs |
 | hentaiworld.tv | `feat/provider-hentaiworld` | `/search?q=`, `/series/` episode navigation, `hlsUrl` and `mp4Url` |
 | hentaigasm.com | `feat/provider-hentaigasm` | `/?s=`, JWPlayer setup `file` and `sources` |
+| watchhentai.net | `feat/provider-watchhentai` | `/?s=`, lazy primary/alternate player URLs, JSON-LD and JWPlayer sources |
 
 These branches use the existing `browser-fetch(origin, request)` host import before an HTTP fallback. The ABI does not expose JavaScript evaluation, waits, or DOM access; rendering and clearance depend on the host implementation. Challenges, missing episodes, and transport errors are logged and return an empty server list. No clearance cookies or credentials are embedded.
 

@@ -1,9 +1,9 @@
 {
-  "id": "hentaigasm",
-  "name": "hentaigasm",
-  "base": "https://hentaigasm.com",
+  "id": "watchhentai",
+  "name": "watchhentai",
+  "base": "https://watchhentai.net",
   "search": ["/?s={query}"],
-  "pages": ["-subbed", "-dubbed", "-episode-"],
-  "fixture": "/sample-title-2-subbed/",
-  "hosts": ["hentaigasm.com", "hgasm1.com", "hgasm3.com"]
+  "pages": ["/videos/", "/series/"],
+  "fixture": "/videos/sample-title-episode-2/",
+  "hosts": ["watchhentai.net", "hstorage.xyz"]
 }
