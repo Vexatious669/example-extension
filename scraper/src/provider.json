@@ -1,21 +1,22 @@
 {
-  "id": "hanime",
-  "name": "Hanime",
-  "base": "https://hanime.tv",
+  "id": "hentaiastra",
+  "name": "hentaiastra",
+  "base": "https://hentaiastra.com",
   "search": [
-    "/search_hvs?search={query}"
+    "/?s={query}"
   ],
   "pages": [
-    "/videos/hentai/"
+    "/series/",
+    "-episode-"
   ],
   "hosts": [
-    "hanime.tv",
-    "hanime-cdn.com",
-    "guest.freeanimehentai.net"
+    "hentaiastra.com",
+    "hentaized.com",
+    "hgcloud.to",
+    "player.abyssplayer.com",
+    "mega.nz",
+    "voe.sx",
+    "playmogo.com"
   ],
-  "jsonLinks": [
-    "slug"
-  ],
-  "urlTemplate": "https://hanime.tv/videos/hentai/{value}",
-  "matchTitle": false
+  "watch": true
 }
