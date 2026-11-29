@@ -13,6 +13,9 @@ concurrency:
   group: build-all-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  WASM_TOOLS_VERSION: 1.263.0
+
 jobs:
   providers:
     name: Select unique providers
@@ -42,22 +45,24 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ matrix.sha }}
-      - uses: actions/setup-node@v5
+      - name: Install Rust target
+        uses: dtolnay/rust-toolchain@stable
         with:
-          node-version: '22'
-      - name: Install dependencies
-        working-directory: scraper
-        run: npm install --no-audit --no-fund
-      - name: Test provider extraction
-        working-directory: scraper
-        run: npm run test --if-present
-      - name: Build canonical JS component
-        working-directory: scraper
-        run: node build.mjs
-      - name: Verify component runtime
-        working-directory: scraper
-        run: npm run verify --if-present
-      - name: Validate single provider output
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Install wasm-tools
+        run: |
+          set -euo pipefail
+          name="wasm-tools-${WASM_TOOLS_VERSION}-x86_64-linux.tar.gz"
+          curl -sSfL "https://github.com/bytecodealliance/wasm-tools/releases/download/v${WASM_TOOLS_VERSION}/${name}" -o /tmp/wasm-tools.tar.gz
+          mkdir -p "$RUNNER_TEMP/wasm-tools"
+          tar -xzf /tmp/wasm-tools.tar.gz -C "$RUNNER_TEMP/wasm-tools" --strip-components=1
+          echo "$RUNNER_TEMP/wasm-tools" >> "$GITHUB_PATH"
+      - name: Test extraction
+        run: cargo test --lib
+      - name: Build component
+        run: node scripts/build-wasm.mjs
+      - name: Validate size and imports
         env:
           PROVIDER: ${{ matrix.provider }}
         run: |
@@ -67,8 +72,14 @@ jobs:
           provider = os.environ['PROVIDER']
           files = list(Path('scraper').glob('*.wasm'))
           expected = Path('scraper') / (provider + '.wasm')
-          if files != [expected] or expected.read_bytes()[:8] != b'\x00asm\x0d\x00\x01\x00':
-              raise SystemExit(f'expected one valid component: {expected}; got {files}')
+          if files != [expected]:
+              raise SystemExit(f'expected one component: {expected}; got {files}')
+          data = expected.read_bytes()
+          if data[:8] != b'\x00asm\x0d\x00\x01\x00':
+              raise SystemExit('not a component')
+          if len(data) > 500_000:
+              raise SystemExit(f'{len(data)} bytes exceeds the 500 KB budget')
+          print(f'{provider}: {len(data)} bytes')
           PY
       - name: Upload raw WASM artifact
         uses: actions/upload-artifact@v7
@@ -78,36 +89,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  rust:
-    name: Validate Rust ${{ matrix.provider }}
-    needs: providers
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        provider: [hentaiastra, hentaihaven, hentaimoon, hentaiworld, hentaigasm, watchhentai]
-    steps:
-      - name: Select pinned revision
-        id: select
-        env:
-          MATRIX: ${{ needs.providers.outputs.matrix }}
-          PROVIDER: ${{ matrix.provider }}
-        run: echo "sha=$(jq -r --arg provider "$PROVIDER" '.include[] | select(.provider == $provider) | .sha' <<< "$MATRIX")" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v5
-        with:
-          ref: ${{ steps.select.outputs.sha }}
-      - name: Install WASM target
-        run: rustup target add wasm32-wasip2
-      - name: Test Rust extraction
-        run: cargo test --lib
-      - name: Validate Rust build without publishing a duplicate
-        run: cargo build --release --target wasm32-wasip2
-
   bundle:
     name: Bundle all providers into one ZIP
-    needs: [providers, build, rust]
+    needs: [providers, build]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -143,5 +127,5 @@ jobs:
             echo
             echo "[Download all-providers.zip]($BUNDLE_URL)"
             echo
-            echo 'Individual .wasm files are available directly in this run’s Artifacts section. Rust is validation-only. The combined ZIP contains one flat .wasm file per provider and no nested archives.'
+            echo 'Individual .wasm files are available directly in this run’s Artifacts section. The combined ZIP contains one flat .wasm file per provider and no nested archives.'
           } >> "$GITHUB_STEP_SUMMARY"
