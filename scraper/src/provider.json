@@ -1,17 +1,16 @@
 {
-  "id": "jkanime",
-  "name": "JkAnime",
-  "base": "https://jkanime.net",
+  "id": "latanime",
+  "name": "Latanime",
+  "base": "https://latanime.org",
   "search": [
-    "/directorio?q={query}"
+    "/?s={query}"
   ],
   "pages": [
-    "/"
+    "/ver/",
+    "-episodio-"
   ],
   "hosts": [
-    "jkanime.net",
-    "nika.playmudos.com",
-    "cdn.jkdesa.com"
-  ],
-  "urlTemplate": "https://jkanime.net/{value}"
+    "latanime.org",
+    "mp4upload.com"
+  ]
 }
