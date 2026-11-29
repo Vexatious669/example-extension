@@ -1,15 +1,17 @@
 {
-  "id": "hentaiv",
-  "name": "HentaiV",
-  "base": "https://hentaiv.net",
+  "id": "hentaiworld",
+  "name": "hentaiworld",
+  "base": "https://hentaiworld.tv",
   "search": [
-    "/search?q={query}",
-    "/?s={query}"
+    "/search?q={query}"
   ],
   "pages": [
-    "/"
+    "/videos/",
+    "/series/",
+    "/hentai-videos/"
   ],
   "hosts": [
-    "hentaiv.net"
+    "hentaiworld.tv",
+    "cdn.hentaiworld.tv"
   ]
 }
