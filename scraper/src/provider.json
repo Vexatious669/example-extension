@@ -1,22 +1,18 @@
 {
-  "id": "hentaiastra",
-  "name": "hentaiastra",
-  "base": "https://hentaiastra.com",
+  "id": "hentaigasm",
+  "name": "hentaigasm",
+  "base": "https://hentaigasm.com",
   "search": [
     "/?s={query}"
   ],
   "pages": [
-    "/series/",
+    "-subbed",
+    "-dubbed",
     "-episode-"
   ],
   "hosts": [
-    "hentaiastra.com",
-    "hentaized.com",
-    "hgcloud.to",
-    "player.abyssplayer.com",
-    "mega.nz",
-    "voe.sx",
-    "playmogo.com"
-  ],
-  "watch": true
+    "hentaigasm.com",
+    "hgasm1.com",
+    "hgasm3.com"
+  ]
 }
