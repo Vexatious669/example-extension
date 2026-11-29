@@ -1,20 +1,16 @@
 {
-  "id": "animesalt",
-  "name": "AnimeSalt",
-  "base": "https://animesalt.cx",
+  "id": "aniwaves",
+  "name": "Aniwave",
+  "base": "https://aniwaves.tv",
   "search": [
-    "/?s={query}"
+    "/filter?keyword={query}"
   ],
   "pages": [
-    "/series/",
-    "-episode-"
+    "/watch/"
   ],
   "hosts": [
-    "animesalt.cx",
-    "ravok.buzz"
+    "aniwaves.tv",
+    "play.vhscdn.to"
   ],
-  "mediaKeys": [
-    "videosource",
-    "securedlink"
-  ]
+  "urlTemplate": "https://aniwaves.tv/watch/{value}"
 }
