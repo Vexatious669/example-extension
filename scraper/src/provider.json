@@ -1,16 +1,20 @@
 {
-  "id": "latanime",
-  "name": "Latanime",
-  "base": "https://latanime.org",
+  "id": "watchanimeworld",
+  "name": "WatchAnimeWorld",
+  "base": "https://watchanimeworld.one",
   "search": [
     "/?s={query}"
   ],
   "pages": [
-    "/ver/",
-    "-episodio-"
+    "/episode/",
+    "/series/"
   ],
   "hosts": [
-    "latanime.org",
-    "mp4upload.com"
+    "watchanimeworld.one",
+    "play.zephyrix.org"
+  ],
+  "mediaKeys": [
+    "securedlink",
+    "videosource"
   ]
 }
