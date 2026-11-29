@@ -1,20 +1,16 @@
 {
-  "id": "watchanimeworld",
-  "name": "WatchAnimeWorld",
-  "base": "https://watchanimeworld.one",
+  "id": "verani",
+  "name": "VerAnime",
+  "base": "https://verani.me",
   "search": [
     "/?s={query}"
   ],
   "pages": [
-    "/episode/",
-    "/series/"
+    "/"
   ],
   "hosts": [
-    "watchanimeworld.one",
-    "play.zephyrix.org"
+    "verani.me",
+    "player.zilla-networks.com"
   ],
-  "mediaKeys": [
-    "securedlink",
-    "videosource"
-  ]
+  "urlTemplate": "https://verani.me/{value}/"
 }
