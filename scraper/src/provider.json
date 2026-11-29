@@ -1,15 +1,21 @@
 {
-  "id": "ehentai",
-  "name": "E-Hentai",
-  "base": "https://e-hentai.org",
+  "id": "hanime",
+  "name": "Hanime",
+  "base": "https://hanime.tv",
   "search": [
-    "/?f_search={query}"
+    "/search_hvs?search={query}"
   ],
   "pages": [
-    "/g/"
+    "/videos/hentai/"
   ],
   "hosts": [
-    "e-hentai.org",
-    "ehgt.org"
-  ]
+    "hanime.tv",
+    "hanime-cdn.com",
+    "guest.freeanimehentai.net"
+  ],
+  "jsonLinks": [
+    "slug"
+  ],
+  "urlTemplate": "https://hanime.tv/videos/hentai/{value}",
+  "matchTitle": false
 }
