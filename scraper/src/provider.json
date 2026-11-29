@@ -1,17 +1,13 @@
 {
-  "id": "hentaiworld",
-  "name": "hentaiworld",
-  "base": "https://hentaiworld.tv",
+  "id": "juro",
+  "name": "Juro",
+  "base": "https://juro.tv",
   "search": [
-    "/search?q={query}"
+    "/api/adult/search?q={query}"
   ],
-  "pages": [
-    "/videos/",
-    "/series/",
-    "/hentai-videos/"
-  ],
+  "pages": [],
   "hosts": [
-    "hentaiworld.tv",
-    "cdn.hentaiworld.tv"
-  ]
+    "juro.tv"
+  ],
+  "matchTitle": false
 }
