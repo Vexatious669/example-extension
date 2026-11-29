@@ -1,13 +1,20 @@
 {
-  "id": "lampac",
-  "name": "Lampac",
-  "base": "https://lampac.top",
+  "id": "rokuhentai",
+  "name": "RokuHentai",
+  "base": "https://rokuhentai.com",
   "search": [
-    "/lite/sisi?title={query}"
+    "/_search?q={query}"
   ],
-  "pages": [],
+  "pages": [
+    "/_search"
+  ],
   "hosts": [
-    "lampac.top",
-    "lampac.online"
-  ]
+    "rokuhentai.com",
+    "cdn.rokuhentai.com"
+  ],
+  "jsonLinks": [
+    "manga-ids"
+  ],
+  "urlTemplate": "https://rokuhentai.com/{value}",
+  "matchTitle": false
 }
