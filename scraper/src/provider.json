@@ -1,13 +1,13 @@
 {
-  "id": "juro",
-  "name": "Juro",
-  "base": "https://juro.tv",
+  "id": "lampac",
+  "name": "Lampac",
+  "base": "https://lampac.top",
   "search": [
-    "/api/adult/search?q={query}"
+    "/lite/sisi?title={query}"
   ],
   "pages": [],
   "hosts": [
-    "juro.tv"
-  ],
-  "matchTitle": false
+    "lampac.top",
+    "lampac.online"
+  ]
 }
