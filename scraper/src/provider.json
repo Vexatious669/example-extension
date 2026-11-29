@@ -1,17 +1,15 @@
 {
-  "id": "hentaihaven",
-  "name": "hentaihaven",
-  "base": "https://hentaihaven.xxx",
+  "id": "hentaimoon",
+  "name": "hentaimoon",
+  "base": "https://hentai-moon.com",
   "search": [
-    "/search/?q={query}",
-    "/?s={query}"
+    "/search/{query}/",
+    "/search/?q={query}"
   ],
   "pages": [
-    "/watch/"
+    "/videos/"
   ],
   "hosts": [
-    "hentaihaven.xxx",
-    "octopusmanifest.org",
-    "coverlanyvd.org"
+    "hentai-moon.com"
   ]
 }
