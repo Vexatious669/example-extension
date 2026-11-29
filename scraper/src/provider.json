@@ -1,22 +1,15 @@
 {
-  "id": "animeidhentai",
-  "name": "AnimeIDHentai",
-  "base": "https://animeidhentai.com",
+  "id": "ehentai",
+  "name": "E-Hentai",
+  "base": "https://e-hentai.org",
   "search": [
-    "/api/search?q={query}"
+    "/?f_search={query}"
   ],
   "pages": [
-    "/watch/"
+    "/g/"
   ],
   "hosts": [
-    "animeidhentai.com",
-    "nhplayer.com",
-    "r2.1hanime.com"
-  ],
-  "jsonLinks": [
-    "embedurl",
-    "slug"
-  ],
-  "urlTemplate": "https://animeidhentai.com/{value}",
-  "matchTitle": false
+    "e-hentai.org",
+    "ehgt.org"
+  ]
 }
