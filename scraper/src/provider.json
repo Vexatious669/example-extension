@@ -1,16 +1,22 @@
 {
-  "id": "verani",
-  "name": "VerAnime",
-  "base": "https://verani.me",
+  "id": "animeidhentai",
+  "name": "AnimeIDHentai",
+  "base": "https://animeidhentai.com",
   "search": [
-    "/?s={query}"
+    "/api/search?q={query}"
   ],
   "pages": [
-    "/"
+    "/watch/"
   ],
   "hosts": [
-    "verani.me",
-    "player.zilla-networks.com"
+    "animeidhentai.com",
+    "nhplayer.com",
+    "r2.1hanime.com"
   ],
-  "urlTemplate": "https://verani.me/{value}/"
+  "jsonLinks": [
+    "embedurl",
+    "slug"
+  ],
+  "urlTemplate": "https://animeidhentai.com/{value}",
+  "matchTitle": false
 }
