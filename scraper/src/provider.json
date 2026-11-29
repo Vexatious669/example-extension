@@ -1,16 +1,17 @@
 {
-  "id": "aniwaves",
-  "name": "Aniwave",
-  "base": "https://aniwaves.tv",
+  "id": "jkanime",
+  "name": "JkAnime",
+  "base": "https://jkanime.net",
   "search": [
-    "/filter?keyword={query}"
+    "/directorio?q={query}"
   ],
   "pages": [
-    "/watch/"
+    "/"
   ],
   "hosts": [
-    "aniwaves.tv",
-    "play.vhscdn.to"
+    "jkanime.net",
+    "nika.playmudos.com",
+    "cdn.jkdesa.com"
   ],
-  "urlTemplate": "https://aniwaves.tv/watch/{value}"
+  "urlTemplate": "https://jkanime.net/{value}"
 }
