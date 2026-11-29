@@ -1,22 +1,20 @@
 {
-  "id": "animeonline",
-  "name": "AnimeOnline",
-  "base": "https://ver2.animeonline.ninja",
+  "id": "animesalt",
+  "name": "AnimeSalt",
+  "base": "https://animesalt.cx",
   "search": [
     "/?s={query}"
   ],
   "pages": [
-    "/online/",
-    "/episodio/"
+    "/series/",
+    "-episode-"
   ],
   "hosts": [
-    "ver2.animeonline.ninja",
-    "ww4.animeonline.ninja",
-    "gupload.site",
-    "uqload.vc",
-    "streamtape.com",
-    "mp4upload.com"
+    "animesalt.cx",
+    "ravok.buzz"
   ],
-  "derive": "/data/e/",
-  "deriveUrl": "https://gupload.site/data/e/hls/{value}/720p.m3u8"
+  "mediaKeys": [
+    "videosource",
+    "securedlink"
+  ]
 }
