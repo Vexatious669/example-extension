@@ -1,0 +1,188 @@
+[
+  {
+    "id": "animeonline",
+    "name": "AnimeOnline",
+    "base": "https://ver2.animeonline.ninja",
+    "search": ["/?s={query}"],
+    "pages": ["/online/", "/episodio/"],
+    "hosts": ["ver2.animeonline.ninja", "ww4.animeonline.ninja", "gupload.site", "uqload.vc", "streamtape.com", "mp4upload.com"],
+    "derive": "/data/e/",
+    "deriveUrl": "https://gupload.site/data/e/hls/{value}/720p.m3u8"
+  },
+  {
+    "id": "animesalt",
+    "name": "AnimeSalt",
+    "base": "https://animesalt.cx",
+    "search": ["/?s={query}"],
+    "pages": ["/series/", "-episode-"],
+    "hosts": ["animesalt.cx", "ravok.buzz"],
+    "mediaKeys": ["videosource", "securedlink"]
+  },
+  {
+    "id": "aniwaves",
+    "name": "Aniwave",
+    "base": "https://aniwaves.tv",
+    "search": ["/filter?keyword={query}"],
+    "pages": ["/watch/"],
+    "hosts": ["aniwaves.tv", "play.vhscdn.to"],
+    "urlTemplate": "https://aniwaves.tv/watch/{value}"
+  },
+  {
+    "id": "jkanime",
+    "name": "JkAnime",
+    "base": "https://jkanime.net",
+    "search": ["/directorio?q={query}"],
+    "pages": ["/"],
+    "hosts": ["jkanime.net", "nika.playmudos.com", "cdn.jkdesa.com"],
+    "urlTemplate": "https://jkanime.net/{value}"
+  },
+  {
+    "id": "latanime",
+    "name": "Latanime",
+    "base": "https://latanime.org",
+    "search": ["/?s={query}"],
+    "pages": ["/ver/", "-episodio-"],
+    "hosts": ["latanime.org", "mp4upload.com"]
+  },
+  {
+    "id": "watchanimeworld",
+    "name": "WatchAnimeWorld",
+    "base": "https://watchanimeworld.one",
+    "search": ["/?s={query}"],
+    "pages": ["/episode/", "/series/"],
+    "hosts": ["watchanimeworld.one", "play.zephyrix.org"],
+    "mediaKeys": ["securedlink", "videosource"]
+  },
+  {
+    "id": "verani",
+    "name": "VerAnime",
+    "base": "https://verani.me",
+    "search": ["/?s={query}"],
+    "pages": ["/"],
+    "hosts": ["verani.me", "player.zilla-networks.com"],
+    "urlTemplate": "https://verani.me/{value}/"
+  },
+  {
+    "id": "hanime",
+    "name": "Hanime",
+    "base": "https://hanime.tv",
+    "search": ["/search_hvs?search={query}"],
+    "pages": ["/videos/hentai/"],
+    "hosts": ["hanime.tv", "hanime-cdn.com", "guest.freeanimehentai.net"],
+    "jsonLinks": ["slug"],
+    "urlTemplate": "https://hanime.tv/videos/hentai/{value}",
+    "matchTitle": false
+  },
+  {
+    "id": "lampac",
+    "name": "Lampac",
+    "base": "https://lampac.top",
+    "search": ["/lite/sisi?title={query}"],
+    "pages": [],
+    "hosts": ["lampac.top", "lampac.online"]
+  },
+  {
+    "id": "juro",
+    "name": "Juro",
+    "base": "https://juro.tv",
+    "search": ["/api/adult/search?q={query}"],
+    "pages": [],
+    "hosts": ["juro.tv"],
+    "matchTitle": false
+  },
+  {
+    "id": "hentaihand",
+    "name": "HentaiHand",
+    "base": "https://hentaihand.com",
+    "search": ["/en/search?q={query}", "/en/?s={query}"],
+    "pages": ["/en/"],
+    "hosts": ["hentaihand.com", "cdn.hentaihand.com"]
+  },
+  {
+    "id": "rokuhentai",
+    "name": "RokuHentai",
+    "base": "https://rokuhentai.com",
+    "search": ["/_search?q={query}"],
+    "pages": ["/_search"],
+    "hosts": ["rokuhentai.com", "cdn.rokuhentai.com"],
+    "jsonLinks": ["manga-ids"],
+    "urlTemplate": "https://rokuhentai.com/{value}",
+    "matchTitle": false
+  },
+  {
+    "id": "ehentai",
+    "name": "E-Hentai",
+    "base": "https://e-hentai.org",
+    "search": ["/?f_search={query}"],
+    "pages": ["/g/"],
+    "hosts": ["e-hentai.org", "ehgt.org"]
+  },
+  {
+    "id": "hentaiv",
+    "name": "HentaiV",
+    "base": "https://hentaiv.net",
+    "search": ["/search?q={query}", "/?s={query}"],
+    "pages": ["/"],
+    "hosts": ["hentaiv.net"]
+  },
+  {
+    "id": "animeidhentai",
+    "name": "AnimeIDHentai",
+    "base": "https://animeidhentai.com",
+    "search": ["/api/search?q={query}"],
+    "pages": ["/watch/"],
+    "hosts": ["animeidhentai.com", "nhplayer.com", "r2.1hanime.com"],
+    "jsonLinks": ["embedurl", "slug"],
+    "urlTemplate": "https://animeidhentai.com/{value}",
+    "matchTitle": false
+  },
+  {
+    "id": "hentaiastra",
+    "name": "hentaiastra",
+    "base": "https://hentaiastra.com",
+    "search": ["/?s={query}"],
+    "pages": ["/series/", "-episode-"],
+    "hosts": ["hentaiastra.com", "hentaized.com", "hgcloud.to", "player.abyssplayer.com", "mega.nz", "voe.sx", "playmogo.com"],
+    "watch": true
+  },
+  {
+    "id": "hentaigasm",
+    "name": "hentaigasm",
+    "base": "https://hentaigasm.com",
+    "search": ["/?s={query}"],
+    "pages": ["-subbed", "-dubbed", "-episode-"],
+    "hosts": ["hentaigasm.com", "hgasm1.com", "hgasm3.com"]
+  },
+  {
+    "id": "hentaihaven",
+    "name": "hentaihaven",
+    "base": "https://hentaihaven.xxx",
+    "search": ["/search/?q={query}", "/?s={query}"],
+    "pages": ["/watch/"],
+    "hosts": ["hentaihaven.xxx", "octopusmanifest.org", "coverlanyvd.org"]
+  },
+  {
+    "id": "hentaimoon",
+    "name": "hentaimoon",
+    "base": "https://hentai-moon.com",
+    "search": ["/search/{query}/", "/search/?q={query}"],
+    "pages": ["/videos/"],
+    "hosts": ["hentai-moon.com"]
+  },
+  {
+    "id": "hentaiworld",
+    "name": "hentaiworld",
+    "base": "https://hentaiworld.tv",
+    "search": ["/search?q={query}"],
+    "pages": ["/videos/", "/series/", "/hentai-videos/"],
+    "hosts": ["hentaiworld.tv", "cdn.hentaiworld.tv"]
+  },
+  {
+    "id": "watchhentai",
+    "name": "watchhentai",
+    "base": "https://watchhentai.net",
+    "search": ["/?s={query}"],
+    "pages": ["/videos/", "/series/"],
+    "hosts": ["watchhentai.net", "hstorage.xyz"]
+  }
+]

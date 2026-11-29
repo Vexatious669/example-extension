@@ -5,3 +5,4 @@ Cargo.lock
 scraper/*.wasm
 /scraper/.verify/
 /.github/scripts/__pycache__/
+scraper/*.imports.txt
