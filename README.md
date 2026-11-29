@@ -12,6 +12,14 @@ Pushes to `main` and manual runs on `main` build the canonical providers. Rust r
 
 The workflow uses `actions/upload-artifact@v7` with `archive: false` for each `.wasm` and the combined ZIP, so downloads are not wrapped in extra archives. `actions/download-artifact@v8` collects the raw components for bundling after the builds and Rust checks pass. Downloads are retained for seven days. Historical workflow runs keep their previous artifact layout.
 
+Each provider appears exactly once: `animesalt.wasm` comes from `add-animesalt-provider` only, and `main` no longer produces a duplicate provider build. Individual artifacts are stored and served uncompressed, so the Actions UI and the REST API return the raw `.wasm` bytes.
+
+`gh run download` still assumes every artifact is a ZIP, so it fails on the individual `.wasm` artifacts. Use the Actions UI, download the combined `all-providers.zip` (which `gh run download` handles), or fetch one file directly:
+
+```bash
+gh api repos/pecta675-ctrl/example-extension/actions/artifacts/<artifact-id>/zip > provider.wasm
+```
+
 ## Providers
 
 | Anime Site | GitHub Branch | Live Site |
