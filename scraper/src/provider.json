@@ -1,16 +1,17 @@
 {
-  "id": "hentaihand",
-  "name": "HentaiHand",
-  "base": "https://hentaihand.com",
+  "id": "hentaihaven",
+  "name": "hentaihaven",
+  "base": "https://hentaihaven.xxx",
   "search": [
-    "/en/search?q={query}",
-    "/en/?s={query}"
+    "/search/?q={query}",
+    "/?s={query}"
   ],
   "pages": [
-    "/en/"
+    "/watch/"
   ],
   "hosts": [
-    "hentaihand.com",
-    "cdn.hentaihand.com"
+    "hentaihaven.xxx",
+    "octopusmanifest.org",
+    "coverlanyvd.org"
   ]
 }
