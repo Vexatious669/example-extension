@@ -1,20 +1,16 @@
 {
-  "id": "rokuhentai",
-  "name": "RokuHentai",
-  "base": "https://rokuhentai.com",
+  "id": "watchhentai",
+  "name": "watchhentai",
+  "base": "https://watchhentai.net",
   "search": [
-    "/_search?q={query}"
+    "/?s={query}"
   ],
   "pages": [
-    "/_search"
+    "/videos/",
+    "/series/"
   ],
   "hosts": [
-    "rokuhentai.com",
-    "cdn.rokuhentai.com"
-  ],
-  "jsonLinks": [
-    "manga-ids"
-  ],
-  "urlTemplate": "https://rokuhentai.com/{value}",
-  "matchTitle": false
+    "watchhentai.net",
+    "hstorage.xyz"
+  ]
 }
