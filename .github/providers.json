@@ -1,0 +1,23 @@
+[
+  { "provider": "animeonline", "branch": "add-animeonline-provider" },
+  { "provider": "animesalt", "branch": "add-animesalt-provider" },
+  { "provider": "aniwaves", "branch": "add-animewaves-provider" },
+  { "provider": "jkanime", "branch": "add-jkanime-provider" },
+  { "provider": "latanime", "branch": "add-latanime-provider" },
+  { "provider": "watchanimeworld", "branch": "add-watchanimeworld-provider" },
+  { "provider": "verani", "branch": "verani-me" },
+  { "provider": "animeidhentai", "branch": "feat/provider-animeidhentai" },
+  { "provider": "ehentai", "branch": "feat/provider-ehentai" },
+  { "provider": "hanime", "branch": "feat/provider-hanime" },
+  { "provider": "hentaiastra", "branch": "feat/provider-hentaiastra" },
+  { "provider": "hentaigasm", "branch": "feat/provider-hentaigasm" },
+  { "provider": "hentaihand", "branch": "feat/provider-hentaihand" },
+  { "provider": "hentaihaven", "branch": "feat/provider-hentaihaven" },
+  { "provider": "hentaimoon", "branch": "feat/provider-hentaimoon" },
+  { "provider": "hentaiv", "branch": "feat/provider-hentaiv" },
+  { "provider": "hentaiworld", "branch": "feat/provider-hentaiworld" },
+  { "provider": "juro", "branch": "feat/provider-juro" },
+  { "provider": "lampac", "branch": "feat/provider-lampac" },
+  { "provider": "rokuhentai", "branch": "feat/provider-rokuhentai" },
+  { "provider": "watchhentai", "branch": "feat/provider-watchhentai" }
+]

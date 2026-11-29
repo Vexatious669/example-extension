@@ -4,3 +4,4 @@ Cargo.lock
 /scraper/package-lock.json
 scraper/*.wasm
 /scraper/.verify/
+/.github/scripts/__pycache__/

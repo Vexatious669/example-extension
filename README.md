@@ -2,7 +2,15 @@
 
 A collection of AniLife WASM provider extensions for multiple anime streaming sites, built with JavaScript ComponentizeJS (`@bytecodealliance/componentize-js@0.23.0`) and the `anilili:provider@1.0.0` WIT contract.
 
-Each provider lives on its own branch and compiles to a `.wasm` component via the GitHub Action workflow (`.github/workflows/build-all.yml`), which builds every branch and publishes the artifacts.
+Each provider lives on its own branch and compiles to a `.wasm` component via the GitHub Action workflow (`.github/workflows/build-all.yml`). `.github/providers.json` selects one canonical JS/WASM build for each provider; `main`, legacy build-helper branches, and alternate Rust builds are not duplicate downloads.
+
+## Downloads
+
+Open the latest successful [Build All Provider WASMs run](https://github.com/pecta675-ctrl/example-extension/actions/workflows/build-all.yml) for **individual `.wasm` downloads** or **`all-providers.zip`**, containing all providers as flat `.wasm` files with no nested ZIPs. The workflow run's summary also links to the combined ZIP.
+
+Pushes to `main` and manual runs on `main` build the canonical providers. Rust remains a validation-only build; only the canonical JS component is published. Provider branch pushes do not start redundant all-provider builds; run the workflow on `main` after merging a provider change.
+
+The workflow uses `actions/upload-artifact@v7` with `archive: false` for each `.wasm` and the combined ZIP, so downloads are not wrapped in extra archives. `actions/download-artifact@v8` collects the raw components for bundling after the builds and Rust checks pass. Downloads are retained for seven days. Historical workflow runs keep their previous artifact layout.
 
 ## Providers
 

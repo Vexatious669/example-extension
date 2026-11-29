@@ -3,7 +3,7 @@ name: Build All Provider WASMs
 on:
   push:
     branches:
-      - '**'
+      - main
   workflow_dispatch:
 
 permissions:
@@ -13,217 +13,135 @@ concurrency:
   group: build-all-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  PROVIDER_BRANCHES: >-
-    feat/provider-hanime
-    feat/provider-lampac
-    feat/provider-juro
-    feat/provider-hentaihand
-    feat/provider-rokuhentai
-    feat/provider-ehentai
-    feat/provider-hentaiv
-    feat/provider-animeidhentai
-    feat/provider-hentaihaven
-    feat/provider-hentaiastra
-    feat/provider-hentaimoon
-    feat/provider-hentaiworld
-    feat/provider-hentaigasm
-    feat/provider-watchhentai
-
 jobs:
-  list-branches:
-    name: Discover branches
+  providers:
+    name: Select unique providers
     runs-on: ubuntu-latest
-
     outputs:
-      branches: ${{ steps.list.outputs.branches }}
-      providers: ${{ steps.list.outputs.providers }}
-
+      matrix: ${{ steps.select.outputs.matrix }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-
-      - name: Discover remote branches
-        id: list
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          missing=""
-          for branch in $PROVIDER_BRANCHES; do
-            if ! git rev-parse --verify --quiet "origin/$branch" > /dev/null; then
-              missing="$missing $branch"
-            fi
-          done
-
-          if [ -n "$missing" ]; then
-            echo "Declared provider branches missing on origin:$missing" >&2
-            exit 1
-          fi
-
-          branches="$(
-            {
-              git for-each-ref --format='%(refname:strip=3)' refs/remotes/origin
-              printf '%s\n' $PROVIDER_BRANCHES
-            } |
-            jq -Rsc 'split("\n") | map(select(length > 0 and . != "HEAD")) | unique'
-          )"
-
-          providers="$(printf '%s\n' $PROVIDER_BRANCHES | jq -Rsc 'split("\n") | map(select(length > 0))')"
-
-          echo "Discovered branches: $branches"
-          echo "Provider branches: $providers"
-          echo "branches=$branches" >> "$GITHUB_OUTPUT"
-          echo "providers=$providers" >> "$GITHUB_OUTPUT"
+      - name: Test packaging
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+      - name: Pin provider branch revisions
+        id: select
+        run: python3 .github/scripts/package-providers.py matrix --manifest .github/providers.json >> "$GITHUB_OUTPUT"
 
   build:
-    name: Build ${{ matrix.branch }}
-    needs: list-branches
+    name: Build ${{ matrix.provider }}
+    needs: providers
     runs-on: ubuntu-latest
     timeout-minutes: 25
-
     strategy:
       fail-fast: false
       max-parallel: 4
-      matrix:
-        branch: ${{ fromJSON(needs.list-branches.outputs.branches) }}
-
+      matrix: ${{ fromJSON(needs.providers.outputs.matrix) }}
     steps:
-      - name: Checkout branch
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v5
         with:
-          fetch-depth: 1
-          ref: ${{ matrix.branch }}
-
-      - name: Check for build.mjs
-        id: check
-        shell: bash
-        run: |
-          if [ -f scraper/build.mjs ]; then
-            echo "has_build=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_build=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Skip branches without build.mjs
-        if: steps.check.outputs.has_build == 'false'
-        env:
-          BRANCH_NAME: ${{ matrix.branch }}
-        run: |
-          echo "No scraper/build.mjs found on $BRANCH_NAME."
-          echo "Skipping this branch."
-
-      - name: Setup Node.js
-        if: steps.check.outputs.has_build == 'true'
-        uses: actions/setup-node@v5
+          ref: ${{ matrix.sha }}
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
-
       - name: Install dependencies
-        if: steps.check.outputs.has_build == 'true'
         working-directory: scraper
         run: npm install --no-audit --no-fund
-
-      - name: Build WASM
-        if: steps.check.outputs.has_build == 'true'
-        working-directory: scraper
-        run: node build.mjs
-
       - name: Test provider extraction
-        if: steps.check.outputs.has_build == 'true'
         working-directory: scraper
         run: npm run test --if-present
-
+      - name: Build canonical JS component
+        working-directory: scraper
+        run: node build.mjs
       - name: Verify component runtime
-        if: steps.check.outputs.has_build == 'true'
         working-directory: scraper
         run: npm run verify --if-present
-
-      - name: Verify provider contract
-        if: steps.check.outputs.has_build == 'true'
-        working-directory: scraper
-        shell: bash
+      - name: Validate single provider output
         env:
-          BRANCH_NAME: ${{ matrix.branch }}
+          PROVIDER: ${{ matrix.provider }}
         run: |
-          set -euo pipefail
-
-          for file in src/index.js wit/provider.wit build.mjs; do
-            if [ ! -f "$file" ]; then
-              echo "$BRANCH_NAME is missing scraper/$file" >&2
-              exit 1
-            fi
-          done
-
-          case "$BRANCH_NAME" in
-            feat/provider-*)
-              count="$(find . -maxdepth 1 -name '*.wasm' -type f | wc -l)"
-              if [ "$count" -lt 1 ]; then
-                echo "$BRANCH_NAME produced no wasm artifact" >&2
-                exit 1
-              fi
-              ls -l ./*.wasm
-              ;;
-          esac
-
-      - name: Prepare artifact name
-        if: steps.check.outputs.has_build == 'true'
-        id: artifact
-        shell: bash
-        env:
-          BRANCH_NAME: ${{ matrix.branch }}
-          JOB_INDEX: ${{ strategy.job-index }}
-        run: |
-          safe_branch="$(
-            printf '%s' "$BRANCH_NAME" |
-            sed 's/[^A-Za-z0-9._-]/-/g'
-          )"
-
-          echo "name=${safe_branch}-${JOB_INDEX}-wasm" >> "$GITHUB_OUTPUT"
-
-      - name: Upload WASM artifact
-        if: steps.check.outputs.has_build == 'true'
-        uses: actions/upload-artifact@v4
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          provider = os.environ['PROVIDER']
+          files = list(Path('scraper').glob('*.wasm'))
+          expected = Path('scraper') / (provider + '.wasm')
+          if files != [expected] or expected.read_bytes()[:8] != b'\x00asm\x0d\x00\x01\x00':
+              raise SystemExit(f'expected one valid component: {expected}; got {files}')
+          PY
+      - name: Upload raw WASM artifact
+        uses: actions/upload-artifact@v7
         with:
-          name: ${{ steps.artifact.outputs.name }}
-          path: scraper/*.wasm
+          path: scraper/${{ matrix.provider }}.wasm
+          archive: false
           if-no-files-found: error
-          compression-level: 6
           retention-days: 7
 
   rust:
-    name: Rust ${{ matrix.provider }}
+    name: Validate Rust ${{ matrix.provider }}
+    needs: providers
     runs-on: ubuntu-latest
     timeout-minutes: 25
-
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
         provider: [hentaiastra, hentaihaven, hentaimoon, hentaiworld, hentaigasm, watchhentai]
-
     steps:
-      - name: Checkout provider branch
-        uses: actions/checkout@v5
+      - name: Select pinned revision
+        id: select
+        env:
+          MATRIX: ${{ needs.providers.outputs.matrix }}
+          PROVIDER: ${{ matrix.provider }}
+        run: echo "sha=$(jq -r --arg provider "$PROVIDER" '.include[] | select(.provider == $provider) | .sha' <<< "$MATRIX")" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
         with:
-          ref: feat/provider-${{ matrix.provider }}
-
+          ref: ${{ steps.select.outputs.sha }}
       - name: Install WASM target
         run: rustup target add wasm32-wasip2
-
       - name: Test Rust extraction
         run: cargo test --lib
-
-      - name: Build Rust component
+      - name: Validate Rust build without publishing a duplicate
         run: cargo build --release --target wasm32-wasip2
 
-      - name: Upload Rust component
-        uses: actions/upload-artifact@v4
+  bundle:
+    name: Bundle all providers into one ZIP
+    needs: [providers, build, rust]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download raw components
+        uses: actions/download-artifact@v8
         with:
-          name: feat-provider-${{ matrix.provider }}-rust-wasm
-          path: target/wasm32-wasip2/release/*_provider.wasm
+          pattern: '*.wasm'
+          path: staging
+          merge-multiple: true
+          skip-decompress: true
+      - name: Package exactly one component per provider
+        env:
+          MATRIX: ${{ needs.providers.outputs.matrix }}
+        run: |
+          printf '%s' "$MATRIX" > matrix.json
+          python3 .github/scripts/package-providers.py package --manifest matrix.json --staging staging --output dist
+      - name: Upload combined ZIP without another archive wrapper
+        id: bundle
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/all-providers.zip
+          archive: false
           if-no-files-found: error
-          compression-level: 6
           retention-days: 7
+      - name: Add download summary
+        env:
+          BUNDLE_URL: ${{ steps.bundle.outputs.artifact-url }}
+        run: |
+          {
+            echo '## Provider downloads'
+            echo
+            echo "[Download all-providers.zip]($BUNDLE_URL)"
+            echo
+            echo 'Individual .wasm files are available directly in this run’s Artifacts section. Rust is validation-only. The combined ZIP contains one flat .wasm file per provider and no nested archives.'
+          } >> "$GITHUB_STEP_SUMMARY"
