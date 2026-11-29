@@ -1,18 +1,16 @@
 {
-  "id": "hentaigasm",
-  "name": "hentaigasm",
-  "base": "https://hentaigasm.com",
+  "id": "hentaihand",
+  "name": "HentaiHand",
+  "base": "https://hentaihand.com",
   "search": [
-    "/?s={query}"
+    "/en/search?q={query}",
+    "/en/?s={query}"
   ],
   "pages": [
-    "-subbed",
-    "-dubbed",
-    "-episode-"
+    "/en/"
   ],
   "hosts": [
-    "hentaigasm.com",
-    "hgasm1.com",
-    "hgasm3.com"
+    "hentaihand.com",
+    "cdn.hentaihand.com"
   ]
 }
