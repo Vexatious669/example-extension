@@ -1,15 +1,15 @@
 {
-  "id": "hentaimoon",
-  "name": "hentaimoon",
-  "base": "https://hentai-moon.com",
+  "id": "hentaiv",
+  "name": "HentaiV",
+  "base": "https://hentaiv.net",
   "search": [
-    "/search/{query}/",
-    "/search/?q={query}"
+    "/search?q={query}",
+    "/?s={query}"
   ],
   "pages": [
-    "/videos/"
+    "/"
   ],
   "hosts": [
-    "hentai-moon.com"
+    "hentaiv.net"
   ]
 }
