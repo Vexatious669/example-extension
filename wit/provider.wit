@@ -27,6 +27,28 @@ interface types {
         hosts: list<string>,
     }
 
+    record subtitle {
+        url: string,
+        lang: string,
+        label: option<string>,
+        default: bool,
+    }
+
+    record media-stream-v2 {
+        url: string,
+        quality: option<string>,
+        format: string,
+        language: option<string>,
+        subtitles: list<subtitle>,
+    }
+
+    record server-v2 {
+        name: string,
+        dub: bool,
+        headers: list<tuple<string, string>>,
+        streams: list<media-stream-v2>,
+    }
+
     record request {
         method: string,
         url: string,
@@ -52,9 +74,10 @@ interface host {
 }
 
 world provider {
-    use types.{query, server, provider-info};
+    use types.{query, server, provider-info, server-v2};
 
     import host;
     export info: func() -> provider-info;
     export servers: func(query: query) -> result<list<server>, string>;
+    export servers-v2: func(query: query) -> result<list<server-v2>, string>;
 }
