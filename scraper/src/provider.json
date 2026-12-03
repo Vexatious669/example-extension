@@ -1,11 +1,9 @@
 {
-  "id": "gotaku",
-  "name": "Gotaku",
-  "base": "https://gotaku.to",
-  "search": ["/api/v1/titles?q={query}"],
-  "pages": [],
-  "hosts": ["gotaku.to", "gotakuplay.nl"],
-  "jsonLinks": ["url"],
-  "embedTemplate": "https://gotaku.to{value}?ep={ep}",
-  "matchTitle": false
+  "id": "animekhor",
+  "name": "AnimeKhor",
+  "base": "https://animekhor.org",
+  "search": ["/?s={query}"],
+  "pages": ["/anime/", "episode-"],
+  "hosts": ["animekhor.org", "ok.ru", "rumble.com", "play.d.tube", "filesunny-play.com", "vidara.to", "bysekoze.com", "player.abyssplayer.com", "geo.dailymotion.com"],
+  "optionEmbeds": true
 }

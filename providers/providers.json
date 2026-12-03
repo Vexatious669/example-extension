@@ -1,5 +1,14 @@
 [
   {
+    "id": "animekhor",
+    "name": "AnimeKhor",
+    "base": "https://animekhor.org",
+    "search": ["/?s={query}"],
+    "pages": ["/anime/", "episode-"],
+    "hosts": ["animekhor.org", "ok.ru", "rumble.com", "play.d.tube", "filesunny-play.com", "vidara.to", "bysekoze.com", "player.abyssplayer.com", "geo.dailymotion.com"],
+    "optionEmbeds": true
+  },
+  {
     "id": "animeonline",
     "name": "AnimeOnline",
     "base": "https://ver2.animeonline.ninja",
