@@ -38,31 +38,26 @@ WatchAnimeWorld [Japanese] dub=false
 
 This works with the current host: each entry is a selectable server. It is lossy — the language is unstructured text, so the UI cannot filter, sort, or remember a preference, and `dub` lies for `eng`/`jpn` because both are "original".
 
-## Recommended ABI change
-
-Implemented on `feat/provider-kototv` as an **additive** export, so existing hosts keep working unchanged:
+## Implemented ABI (matches host `5f825fd`)
 
 ```wit
-record subtitle {
-    url: string,
-    lang: string,
-    label: option<string>,
-    default: bool,
-}
-
-record media-stream-v2 {
-    url: string,
-    quality: option<string>,
-    format: string,
+record query {
+    anilist-id: u32,
+    mal-id: option<u32>,
+    titles: list<string>,
+    episode: f64,
+    dub: bool,
     language: option<string>,
-    subtitles: list<subtitle>,
+    fallback-language: option<string>,
 }
 
 record server-v2 {
     name: string,
     dub: bool,
     headers: list<tuple<string, string>>,
-    streams: list<media-stream-v2>,
+    streams: list<media-stream>,
+    language: option<string>,
+    audio-kind: option<string>,
 }
 
 world provider {
@@ -72,16 +67,18 @@ world provider {
 }
 ```
 
-`servers` is unchanged and still returns the v1 shape, so a host that has not adopted v2 keeps working. A host opts in by calling `servers-v2` and reading `language` / `subtitles`.
+`servers` still returns the v1 shape. The host opts in by calling `servers-v2` and reading `language` / `audio-kind`.
 
 KotoTV returns, for the same episode:
 
 ```
-KotoTV [Sub]  language="ja"  subtitles=[{url:"…/eng-2.vtt", lang:"en", default:true}]
-KotoTV [Dub]  language="en"  subtitles=[{url:"…/eng-2.vtt", lang:"en", default:true}]
+KotoTV [Sub]  language="ja"  audio-kind="original"
+KotoTV [Dub]  language="en"  audio-kind="dub"
 ```
 
-Subtitle URLs are plain `.vtt` files served from the same CDN as the playlist, so the host can hand them straight to its player.
+Providers that cannot determine a language emit `language: None` and only set `audio-kind` from `dub`.
+
+Note: adding `language` / `fallback-language` to `query` is a breaking change. Every installed module must be rebuilt against this WIT; a v1 component cannot decode the wider query record even though `servers` is unchanged.
 
 Rules:
 
