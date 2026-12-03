@@ -1,8 +1,9 @@
 {
-  "id": "kototv",
-  "name": "KotoTV",
-  "base": "https://kototv.to",
-  "search": ["/anime?q={query}"],
-  "pages": ["/anime/", "/watch/"],
-  "hosts": ["kototv.to", "player.kototv.to"]
+  "id": "aniwatch",
+  "name": "AniWatch",
+  "base": "https://aniwatch.co.at",
+  "search": ["/?s={query}"],
+  "pages": ["/watch/", "-episode-"],
+  "hosts": ["aniwatch.co.at", "my.1anime.site"],
+  "hashEmbeds": true
 }
