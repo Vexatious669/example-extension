@@ -521,7 +521,41 @@ fn streams(html: &str, base: &str, config: &Json) -> Vec<MediaStream> {
     media(merged, base)
 }
 
-fn embeds(html: &str, base: &str) -> Vec<String> {
+fn base64(value: &str) -> String {
+    let alphabet = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = Vec::new();
+    let mut acc = 0u32;
+    let mut bits = 0u32;
+    for byte in value.bytes() {
+        let Some(index) = alphabet.iter().position(|item| *item == byte) else { continue };
+        acc = (acc << 6) | index as u32;
+        bits += 6;
+        if bits >= 8 {
+            bits -= 8;
+            out.push((acc >> bits) as u8);
+        }
+    }
+    String::from_utf8_lossy(&out).into_owned()
+}
+
+fn option_embeds(html: &str, base: &str) -> Vec<String> {
+    let mut urls = Vec::new();
+    for tag in tags(html, "option") {
+        let Some(value) = attribute(tag, "value").filter(|value| value.len() >= 40) else { continue };
+        let decoded = base64(&value);
+        for frame in tags(&decoded, "iframe").iter().chain(tags(&decoded, "embed").iter()) {
+            if let Some(src) = attribute(frame, "src") {
+                let url = safe(&src, base);
+                if !url.is_empty() {
+                    urls.push(url);
+                }
+            }
+        }
+    }
+    urls
+}
+
+fn embeds(html: &str, base: &str, config: &Json) -> Vec<String> {
     let mut urls: Vec<String> = Vec::new();
     for tag in tags(html, "iframe").iter().chain(tags(html, "li").iter()).chain(tags(html, "div").iter()) {
         for name in ["data-watch", "data-primary-player-url", "data-alternate-player-url", "data-video", "data-src", "src"] {
@@ -531,6 +565,9 @@ fn embeds(html: &str, base: &str) -> Vec<String> {
         }
     }
     urls.retain(|url| !url.is_empty() && !url.contains(".jpg") && !url.contains(".png") && !url.contains(".webp"));
+    if config.get("optionEmbeds").flag() {
+        urls.extend(option_embeds(html, base));
+    }
     urls.dedup();
     urls.truncate(4);
     urls
@@ -555,7 +592,7 @@ fn extract(url: &str, config: &Json, dub: bool, budget: &mut u32) -> Vec<Server>
     if !direct.is_empty() {
         return vec![server(config, direct, url, dub)];
     }
-    embeds(&html, url)
+    embeds(&html, url, config)
         .into_iter()
         .map(|frame| {
             let nested = streams(&load(&frame, url, budget), &frame, config);
@@ -719,5 +756,13 @@ mod tests {
         let html = r#"{"data":[{"url":"/title/on8z1b","name":"Naruto"}]}"#;
         let query = Query { anilist_id: 20, mal_id: None, titles: vec!["Naruto".into()], episode: 3.0, dub: false };
         assert_eq!(embed_target(html, &config, &query).as_deref(), Some("https://gotaku.to/title/on8z1b?ep=3"));
+    }
+
+    #[test]
+    fn base64_option_provides_embed() {
+        let encoded = "PGlmcmFtZSBzcmM9Imh0dHBzOi8vcGxheS5kLnR1YmUvP3Y9YWJjIj48L2lmcmFtZT4=";
+        let html = format!(r#"<select><option value="{encoded}">Server</option></select>"#);
+        let config = Parser::value(r#"{"optionEmbeds":true}"#);
+        assert_eq!(embeds(&html, "https://example.org/", &config), vec!["https://play.d.tube/?v=abc"]);
     }
 }
