@@ -619,6 +619,18 @@ fn search_candidates(html: &str, url: &str, config: &Json, query: &Query) -> Vec
     found
 }
 
+fn embed_target(html: &str, config: &Json, query: &Query) -> Option<String> {
+    let template = config.get("embedTemplate").text();
+    if template.is_empty() {
+        return None;
+    }
+    let mut values = Vec::new();
+    collect(&Parser::value(html), &config.get("jsonLinks").list(), &mut values);
+    let value = values.into_iter().next()?;
+    let episode = format!("{}", query.episode as u32);
+    Some(template.replace("{value}", &value).replace("{ep}", &episode))
+}
+
 pub fn servers(query: &Query) -> Vec<Server> {
     if !query.episode.is_finite() || query.episode <= 0.0 {
         return Vec::new();
@@ -630,6 +642,9 @@ pub fn servers(query: &Query) -> Vec<Server> {
         for path in config.get("search").list() {
             let url = format!("{}{}", config.get("base").text(), path.replace("{query}", &escaped(title)));
             let html = load(&url, config.get("base").text(), &mut budget);
+            if let Some(target) = embed_target(&html, &config, query) {
+                return vec![server(&config, vec![MediaStream { url: target, quality: None, format: "embed".into() }], &url, query.dub)];
+            }
             let mut pages = search_candidates(&html, &url, &config, query);
             let direct: Vec<String> = pages.iter().filter(|page| format_of(page) != "embed").cloned().collect();
             pages.retain(|page| format_of(page) == "embed");
@@ -696,5 +711,13 @@ mod tests {
     #[test]
     fn advertising_media_is_excluded() {
         assert!(streams(r#"<video src="https://cdn.example/candyai/ad.mp4"></video>"#, "https://example.org/", &Json::Null).is_empty());
+    }
+
+    #[test]
+    fn embed_template_builds_watch_target() {
+        let config = Parser::value(r#"{"jsonLinks":["url"],"embedTemplate":"https://gotaku.to{value}?ep={ep}"}"#);
+        let html = r#"{"data":[{"url":"/title/on8z1b","name":"Naruto"}]}"#;
+        let query = Query { anilist_id: 20, mal_id: None, titles: vec!["Naruto".into()], episode: 3.0, dub: false };
+        assert_eq!(embed_target(html, &config, &query).as_deref(), Some("https://gotaku.to/title/on8z1b?ep=3"));
     }
 }

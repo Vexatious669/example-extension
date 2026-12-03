@@ -63,6 +63,17 @@
     "urlTemplate": "https://verani.me/{value}/"
   },
   {
+    "id": "gotaku",
+    "name": "Gotaku",
+    "base": "https://gotaku.to",
+    "search": ["/api/v1/titles?q={query}"],
+    "pages": [],
+    "hosts": ["gotaku.to", "gotakuplay.nl"],
+    "jsonLinks": ["url"],
+    "embedTemplate": "https://gotaku.to{value}?ep={ep}",
+    "matchTitle": false
+  },
+  {
     "id": "hanime",
     "name": "Hanime",
     "base": "https://hanime.tv",

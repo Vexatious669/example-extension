@@ -8,6 +8,7 @@
   { "provider": "verani", "branch": "verani-me" },
   { "provider": "animeidhentai", "branch": "feat/provider-animeidhentai" },
   { "provider": "ehentai", "branch": "feat/provider-ehentai" },
+  { "provider": "gotaku", "branch": "feat/provider-gotaku" },
   { "provider": "hanime", "branch": "feat/provider-hanime" },
   { "provider": "hentaiastra", "branch": "feat/provider-hentaiastra" },
   { "provider": "hentaigasm", "branch": "feat/provider-hentaigasm" },

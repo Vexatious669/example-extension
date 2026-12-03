@@ -1,16 +1,11 @@
 {
-  "id": "watchhentai",
-  "name": "watchhentai",
-  "base": "https://watchhentai.net",
-  "search": [
-    "/?s={query}"
-  ],
-  "pages": [
-    "/videos/",
-    "/series/"
-  ],
-  "hosts": [
-    "watchhentai.net",
-    "hstorage.xyz"
-  ]
+  "id": "gotaku",
+  "name": "Gotaku",
+  "base": "https://gotaku.to",
+  "search": ["/api/v1/titles?q={query}"],
+  "pages": [],
+  "hosts": ["gotaku.to", "gotakuplay.nl"],
+  "jsonLinks": ["url"],
+  "embedTemplate": "https://gotaku.to{value}?ep={ep}",
+  "matchTitle": false
 }

@@ -48,6 +48,7 @@ node scripts/build-wasm.mjs   # needs cargo + wasm-tools on PATH
 | `aniwaves.tv` | `add-animewaves-provider` |
 | `watchanimeworld.one` | `add-watchanimeworld-provider` |
 | `jkanime.net` | `add-jkanime-provider` |
+| `gotaku.to` | `feat/provider-gotaku` |
 | `hanime.tv` | `feat/provider-hanime` |
 | `lampac` | `feat/provider-lampac` |
 | `juro.tv` | `feat/provider-juro` |
