@@ -40,18 +40,48 @@ This works with the current host: each entry is a selectable server. It is lossy
 
 ## Recommended ABI change
 
-Extend `server` with an optional language tag, keeping `dub` for compatibility:
+Implemented on `feat/provider-kototv` as an **additive** export, so existing hosts keep working unchanged:
 
 ```wit
-record server {
+record subtitle {
+    url: string,
+    lang: string,
+    label: option<string>,
+    default: bool,
+}
+
+record media-stream-v2 {
+    url: string,
+    quality: option<string>,
+    format: string,
+    language: option<string>,
+    subtitles: list<subtitle>,
+}
+
+record server-v2 {
     name: string,
     dub: bool,
     headers: list<tuple<string, string>>,
-    streams: list<media-stream>,
-    language: option<string>,   // BCP-47, e.g. "hi", "ta", "te", "bn", "ml", "en", "ja"
-    audio-kind: option<string>, // "original" | "dub" | "multi"
+    streams: list<media-stream-v2>,
+}
+
+world provider {
+    export info: func() -> provider-info;
+    export servers: func(query: query) -> result<list<server>, string>;
+    export servers-v2: func(query: query) -> result<list<server-v2>, string>;
 }
 ```
+
+`servers` is unchanged and still returns the v1 shape, so a host that has not adopted v2 keeps working. A host opts in by calling `servers-v2` and reading `language` / `subtitles`.
+
+KotoTV returns, for the same episode:
+
+```
+KotoTV [Sub]  language="ja"  subtitles=[{url:"…/eng-2.vtt", lang:"en", default:true}]
+KotoTV [Dub]  language="en"  subtitles=[{url:"…/eng-2.vtt", lang:"en", default:true}]
+```
+
+Subtitle URLs are plain `.vtt` files served from the same CDN as the playlist, so the host can hand them straight to its player.
 
 Rules:
 
