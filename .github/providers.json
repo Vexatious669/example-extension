@@ -21,6 +21,7 @@
   { "provider": "hentaiv", "branch": "feat/provider-hentaiv" },
   { "provider": "hentaiworld", "branch": "feat/provider-hentaiworld" },
   { "provider": "juro", "branch": "feat/provider-juro" },
+  { "provider": "kototv", "branch": "feat/provider-kototv" },
   { "provider": "lampac", "branch": "feat/provider-lampac" },
   { "provider": "rokuhentai", "branch": "feat/provider-rokuhentai" },
   { "provider": "watchhentai", "branch": "feat/provider-watchhentai" }

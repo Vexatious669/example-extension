@@ -120,6 +120,14 @@
     "matchTitle": false
   },
   {
+    "id": "kototv",
+    "name": "KotoTV",
+    "base": "https://kototv.to",
+    "search": ["/anime?q={query}"],
+    "pages": ["/anime/", "/watch/"],
+    "hosts": ["kototv.to", "player.kototv.to"]
+  },
+  {
     "id": "lampac",
     "name": "Lampac",
     "base": "https://lampac.top",

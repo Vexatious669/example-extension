@@ -1,8 +1,8 @@
 {
-  "id": "anihost",
-  "name": "AniHost",
-  "base": "https://anihosts.xyz",
-  "search": ["/search?q={query}"],
+  "id": "kototv",
+  "name": "KotoTV",
+  "base": "https://kototv.to",
+  "search": ["/anime?q={query}"],
   "pages": ["/anime/", "/watch/"],
-  "hosts": ["anihosts.xyz", "animetvplus.xyz", "embed.animetvplus.site"]
+  "hosts": ["kototv.to", "player.kototv.to"]
 }
