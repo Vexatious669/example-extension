@@ -549,14 +549,24 @@ fn server(config: &Json, streams: Vec<MediaStream>, referer: &str, dub: bool) ->
     }
 }
 
+fn page_url(url: &str) -> bool {
+    let lower = url.to_lowercase();
+    if [".m3u8", ".mp4", ".webm", ".mkv"].iter().any(|ext| lower.contains(ext)) {
+        return false;
+    }
+    ["/title/", "/watch/", "/anime/", "/series/", "/show/", "/movie/"].iter().any(|part| lower.contains(part))
+}
+
 fn extract(url: &str, config: &Json, dub: bool, budget: &mut u32) -> Vec<Server> {
+    let strict = config.get("strict").flag();
     let html = load(url, config.get("base").text(), budget);
-    let direct = streams(&html, url, config);
+    let direct: Vec<MediaStream> = streams(&html, url, config).into_iter().filter(|stream| !(strict && page_url(&stream.url))).collect();
     if !direct.is_empty() {
         return vec![server(config, direct, url, dub)];
     }
     embeds(&html, url)
         .into_iter()
+        .filter(|frame| !(strict && page_url(frame)))
         .map(|frame| {
             let nested = streams(&load(&frame, url, budget), &frame, config);
             if nested.is_empty() {
@@ -711,6 +721,14 @@ mod tests {
     #[test]
     fn advertising_media_is_excluded() {
         assert!(streams(r#"<video src="https://cdn.example/candyai/ad.mp4"></video>"#, "https://example.org/", &Json::Null).is_empty());
+    }
+
+    #[test]
+    fn page_only_response_yields_no_stream() {
+        let shell = r#"<!doctype html><html><head><title>Gotaku</title></head><body><div id="root"></div></body></html>"#;
+        let config = Parser::value(r#"{"strict":true}"#);
+        assert!(streams(shell, "https://gotaku.to/title/f6i767", &config).is_empty());
+        assert!(embeds(shell, "https://gotaku.to/title/f6i767").is_empty());
     }
 
     #[test]

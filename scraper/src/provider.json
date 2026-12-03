@@ -6,6 +6,7 @@
   "pages": [],
   "hosts": ["gotaku.to", "gotakuplay.nl"],
   "jsonLinks": ["url"],
-  "embedTemplate": "https://gotaku.to{value}?ep={ep}",
-  "matchTitle": false
+  "urlTemplate": "https://gotaku.to{value}?ep={ep}",
+  "matchTitle": false,
+  "strict": true
 }
