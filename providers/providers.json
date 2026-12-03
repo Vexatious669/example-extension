@@ -89,6 +89,14 @@
     "languages": ["hin", "tam", "tel", "ben", "mal", "eng", "jpn"]
   },
   {
+    "id": "uniquestream",
+    "name": "UniqueStream",
+    "base": "https://anime.uniquestream.net",
+    "search": ["/api/v1/search?query={query}"],
+    "pages": ["/watch/", "/series/"],
+    "hosts": ["anime.uniquestream.net", "get3.mediacache.cc", "get4.mediacache.cc", "media.uniquestream.net"]
+  },
+  {
     "id": "verani",
     "name": "VerAnime",
     "base": "https://verani.me",
