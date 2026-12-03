@@ -270,12 +270,57 @@ pub fn servers(query: &Query) -> Vec<Server> {
             }
         }
 
+        if out.is_empty() {
+            for (index, url) in iframe_sources(&episode).into_iter().enumerate() {
+                let label = if index == 0 { "WatchAnimeWorld".to_string() } else { format!("WatchAnimeWorld [{}]", index + 1) };
+                out.push(server(label, query.dub, vec![MediaStream { format: format_of(&url).into(), url, quality: None }], &page));
+            }
+        }
+
         if !out.is_empty() {
             return out;
         }
     }
     host::log("watchanimeworld: no matching episode or playable source");
     Vec::new()
+}
+
+fn iframe_sources(html: &str) -> Vec<String> {
+    let lower = html.to_ascii_lowercase();
+    let mut out = Vec::new();
+    let mut from = 0;
+    while let Some(relative) = lower[from..].find("<iframe") {
+        let start = from + relative;
+        let Some(end) = lower[start..].find('>') else { break };
+        let tag = &html[start..start + end];
+        if let Some(value) = attr(tag, "src").or_else(|| attr(tag, "data-src")) {
+            let url = decode(&value);
+            let blocked = url.contains("play.zephyrflick.top")
+                || url.contains("a-ads.com")
+                || url.contains("doubleclick")
+                || url.contains("googletagmanager")
+                || url.contains("/ads/")
+                || url.contains("ads.");
+            if url.starts_with("http") && !blocked {
+                out.push(url);
+            }
+        }
+        from = start + end;
+    }
+    out.dedup();
+    out.truncate(6);
+    out
+}
+
+fn attr(tag: &str, name: &str) -> Option<String> {
+    let lower = tag.to_ascii_lowercase();
+    let needle = format!("{name}=");
+    let start = lower.find(&needle)? + needle.len();
+    let rest = &tag[start..];
+    let quote = rest.chars().next().filter(|char| *char == '"' || *char == '\'')?;
+    let body = &rest[1..];
+    let end = body.find(quote)?;
+    Some(body[..end].to_string())
 }
 
 fn dub_player_id(html: &str) -> Option<String> {
@@ -333,5 +378,12 @@ mod tests {
     #[test]
     fn secured_link_is_extracted() {
         assert_eq!(field(r#"{"securedLink":"https://x/master.m3u8?sig=1"}"#, "securedLink").as_deref(), Some("https://x/master.m3u8?sig=1"));
+    }
+
+    #[test]
+    fn iframe_fallback_skips_ads_and_blocked_hosts() {
+        let html = r#"<iframe src="https://ads.example/x"></iframe><iframe src="https://play.zephyrflick.top/v/1"></iframe><iframe data-src="https://player.ok.example/embed/1"></iframe>"#;
+        assert_eq!(iframe_sources(html).len(), 1);
+        assert!(iframe_sources(html)[0].contains("player.ok.example"));
     }
 }
