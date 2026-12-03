@@ -51,6 +51,7 @@ node scripts/build-wasm.mjs   # needs cargo + wasm-tools on PATH
 | `gotaku.to` | `feat/provider-gotaku` |
 | `animekhor.org` | `feat/provider-animekhor` |
 | `animexin.dev` | `feat/provider-animexin` |
+| `watchanimeworld.one` | `feat/provider-watchanimeworld` |
 | `hanime.tv` | `feat/provider-hanime` |
 | `lampac` | `feat/provider-lampac` |
 | `juro.tv` | `feat/provider-juro` |

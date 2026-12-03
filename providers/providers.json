@@ -72,6 +72,15 @@
     "mediaKeys": ["securedlink", "videosource"]
   },
   {
+    "id": "watchanimeworld",
+    "name": "WatchAnimeWorld",
+    "base": "https://watchanimeworld.one",
+    "search": ["/?s={query}"],
+    "pages": ["/series/", "/episode/"],
+    "hosts": ["watchanimeworld.one", "player.abyssplayer.com", "play.zephyrix.org"],
+    "languages": ["hin", "tam", "tel", "ben", "mal", "eng", "jpn"]
+  },
+  {
     "id": "verani",
     "name": "VerAnime",
     "base": "https://verani.me",

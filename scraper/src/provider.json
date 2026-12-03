@@ -1,9 +1,9 @@
 {
-  "id": "animexin",
-  "name": "AnimeXin",
-  "base": "https://animexin.dev",
+  "id": "watchanimeworld",
+  "name": "WatchAnimeWorld",
+  "base": "https://watchanimeworld.one",
   "search": ["/?s={query}"],
-  "pages": ["/anime/", "episode-"],
-  "hosts": ["animexin.dev", "geo.dailymotion.com", "ok.ru", "rumble.com", "vidara.to"],
-  "optionEmbeds": true
+  "pages": ["/series/", "/episode/"],
+  "hosts": ["watchanimeworld.one", "player.abyssplayer.com", "play.zephyrix.org"],
+  "languages": ["hin", "tam", "tel", "ben", "mal", "eng", "jpn"]
 }

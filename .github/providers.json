@@ -6,7 +6,7 @@
   { "provider": "aniwaves", "branch": "add-animewaves-provider" },
   { "provider": "jkanime", "branch": "add-jkanime-provider" },
   { "provider": "latanime", "branch": "add-latanime-provider" },
-  { "provider": "watchanimeworld", "branch": "add-watchanimeworld-provider" },
+  { "provider": "watchanimeworld", "branch": "feat/provider-watchanimeworld" },
   { "provider": "verani", "branch": "verani-me" },
   { "provider": "animeidhentai", "branch": "feat/provider-animeidhentai" },
   { "provider": "ehentai", "branch": "feat/provider-ehentai" },
