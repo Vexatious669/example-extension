@@ -8,6 +8,7 @@
   { "provider": "latanime", "branch": "add-latanime-provider" },
   { "provider": "watchanimeworld", "branch": "feat/provider-watchanimeworld" },
   { "provider": "verani", "branch": "verani-me" },
+  { "provider": "anihost", "branch": "feat/provider-anihost" },
   { "provider": "animeidhentai", "branch": "feat/provider-animeidhentai" },
   { "provider": "ehentai", "branch": "feat/provider-ehentai" },
   { "provider": "gotaku", "branch": "feat/provider-gotaku" },

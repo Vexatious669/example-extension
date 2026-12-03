@@ -9,6 +9,14 @@
     "optionEmbeds": true
   },
   {
+    "id": "anihost",
+    "name": "AniHost",
+    "base": "https://anihosts.xyz",
+    "search": ["/search?q={query}"],
+    "pages": ["/anime/", "/watch/"],
+    "hosts": ["anihosts.xyz", "animetvplus.xyz", "embed.animetvplus.site"]
+  },
+  {
     "id": "animekhor",
     "name": "AnimeKhor",
     "base": "https://animekhor.org",

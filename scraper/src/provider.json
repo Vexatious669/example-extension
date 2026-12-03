@@ -1,9 +1,8 @@
 {
-  "id": "watchanimeworld",
-  "name": "WatchAnimeWorld",
-  "base": "https://watchanimeworld.one",
-  "search": ["/?s={query}"],
-  "pages": ["/series/", "/episode/"],
-  "hosts": ["watchanimeworld.one", "player.abyssplayer.com", "play.zephyrix.org"],
-  "languages": ["hin", "tam", "tel", "ben", "mal", "eng", "jpn"]
+  "id": "anihost",
+  "name": "AniHost",
+  "base": "https://anihosts.xyz",
+  "search": ["/search?q={query}"],
+  "pages": ["/anime/", "/watch/"],
+  "hosts": ["anihosts.xyz", "animetvplus.xyz", "embed.animetvplus.site"]
 }
