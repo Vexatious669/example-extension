@@ -54,6 +54,7 @@ node scripts/build-wasm.mjs   # needs cargo + wasm-tools on PATH
 | `watchanimeworld.one` | `feat/provider-watchanimeworld` |
 | `anihosts.xyz` | `feat/provider-anihost` |
 | `kototv.to` | `feat/provider-kototv` |
+| `aniwatch.co.at` | `feat/provider-aniwatch` |
 | `hanime.tv` | `feat/provider-hanime` |
 | `lampac` | `feat/provider-lampac` |
 | `juro.tv` | `feat/provider-juro` |

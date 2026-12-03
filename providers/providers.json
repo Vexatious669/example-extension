@@ -180,6 +180,15 @@
     "hosts": ["hentaiv.net"]
   },
   {
+    "id": "aniwatch",
+    "name": "AniWatch",
+    "base": "https://aniwatch.co.at",
+    "search": ["/?s={query}"],
+    "pages": ["/watch/", "-episode-"],
+    "hosts": ["aniwatch.co.at", "my.1anime.site"],
+    "hashEmbeds": true
+  },
+  {
     "id": "animeidhentai",
     "name": "AnimeIDHentai",
     "base": "https://animeidhentai.com",
