@@ -1,9 +1,9 @@
 {
-  "id": "animekhor",
-  "name": "AnimeKhor",
-  "base": "https://animekhor.org",
+  "id": "animexin",
+  "name": "AnimeXin",
+  "base": "https://animexin.dev",
   "search": ["/?s={query}"],
   "pages": ["/anime/", "episode-"],
-  "hosts": ["animekhor.org", "ok.ru", "rumble.com", "play.d.tube", "filesunny-play.com", "vidara.to", "bysekoze.com", "player.abyssplayer.com", "geo.dailymotion.com"],
+  "hosts": ["animexin.dev", "geo.dailymotion.com", "ok.ru", "rumble.com", "vidara.to"],
   "optionEmbeds": true
 }

@@ -1,5 +1,14 @@
 [
   {
+    "id": "animexin",
+    "name": "AnimeXin",
+    "base": "https://animexin.dev",
+    "search": ["/?s={query}"],
+    "pages": ["/anime/", "episode-"],
+    "hosts": ["animexin.dev", "geo.dailymotion.com", "ok.ru", "rumble.com", "vidara.to"],
+    "optionEmbeds": true
+  },
+  {
     "id": "animekhor",
     "name": "AnimeKhor",
     "base": "https://animekhor.org",

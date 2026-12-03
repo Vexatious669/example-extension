@@ -1,5 +1,6 @@
 [
   { "provider": "animekhor", "branch": "feat/provider-animekhor" },
+  { "provider": "animexin", "branch": "feat/provider-animexin" },
   { "provider": "animeonline", "branch": "add-animeonline-provider" },
   { "provider": "animesalt", "branch": "add-animesalt-provider" },
   { "provider": "aniwaves", "branch": "add-animewaves-provider" },
