@@ -30,7 +30,11 @@ No crate beyond `wit-bindgen` is linked. Regex and `serde_json` were removed: ma
 
 ## Providers
 
-Each provider lives on its own branch and differs only in `scraper/src/provider.json`, which is compiled in with `include_str!`. The shared engine is `src/scraper.rs`:
+Each provider lives on its own branch. The configuration in `scraper/src/provider.json` is compiled in with `include_str!`; some sites also need provider-specific extraction logic in `src/scraper.rs`.
+
+This experimental AnimePahe branch targets `animepahe.ch` and uses the site's series and episode pages. It supports the observed Blogger, FlixCloud, and MegaPlay embeds; host playback compatibility must be verified separately. Update the base and host configuration if the site changes domains. This branch is not yet registered in the main build matrix.
+
+On 2026-12-04, a live native-scraper check found three embeds for one episode, 12 unit tests passed, and the 119,133-byte WASM validated. The component and embeds still need playback testing in AniLife; live extraction is not proof of playback.
 
 ```bash
 cargo test --lib

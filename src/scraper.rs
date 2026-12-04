@@ -415,12 +415,18 @@ fn links(html: &str, base: &str, config: &Json) -> Vec<String> {
 }
 
 fn candidates(html: &str, base: &str, config: &Json, query: &Query, series: bool) -> Vec<String> {
+    let series_path = config.get("seriesPath").text();
     let mut out: Vec<String> = links(html, base, config)
         .into_iter()
         .filter(|url| query.titles.iter().any(|title| similarity(url, title) >= 0.6))
         .filter(|url| {
             let dubbed = url.contains("dubbed") || url.contains("english-dub");
-            if series { episode(url).is_none() } else { episode(url) == Some(query.episode) && dubbed == query.dub }
+            let is_series = if series_path.is_empty() {
+                episode(url).is_none()
+            } else {
+                url.strip_prefix(config.get("base").text()).is_some_and(|path| path.starts_with(series_path) && path != series_path)
+            };
+            if series { is_series } else { !is_series && episode(url) == Some(query.episode) && dubbed == query.dub }
         })
         .collect();
     out.dedup();
@@ -555,6 +561,28 @@ fn option_embeds(html: &str, base: &str) -> Vec<String> {
     urls
 }
 
+fn multipart_embeds(html: &str, base: &str) -> Vec<String> {
+    let mut urls = Vec::new();
+    for tag in tags(html, "span") {
+        let Some(handler) = attribute(tag, "onclick") else { continue };
+        let Some(args) = handler.strip_prefix("putMi(this,") else { continue };
+        let args = args.trim_start();
+        let Some(quote) = args.chars().next().filter(|char| *char == '\'' || *char == '"') else { continue };
+        let body = &args[1..];
+        let Some(end) = body.find(quote) else { continue };
+        let decoded = base64(&body[..end]);
+        for frame in tags(&decoded, "iframe") {
+            if let Some(src) = attribute(frame, "src") {
+                let url = safe(&src, base);
+                if !url.is_empty() {
+                    urls.push(url);
+                }
+            }
+        }
+    }
+    urls
+}
+
 fn embeds(html: &str, base: &str, config: &Json) -> Vec<String> {
     let mut urls: Vec<String> = Vec::new();
     for tag in tags(html, "iframe").iter().chain(tags(html, "li").iter()).chain(tags(html, "div").iter()) {
@@ -568,9 +596,21 @@ fn embeds(html: &str, base: &str, config: &Json) -> Vec<String> {
     if config.get("optionEmbeds").flag() {
         urls.extend(option_embeds(html, base));
     }
-    urls.dedup();
-    urls.truncate(4);
-    urls
+    if config.get("multipartEmbeds").flag() {
+        urls.extend(multipart_embeds(html, base));
+    }
+    let hosts = config.get("embedHosts").list();
+    if !hosts.is_empty() {
+        urls.retain(|url| hosts.iter().any(|host| origin(url) == format!("https://{host}")));
+    }
+    let mut unique = Vec::new();
+    for url in urls {
+        if !unique.contains(&url) {
+            unique.push(url);
+        }
+    }
+    unique.truncate(4);
+    unique
 }
 
 fn server(config: &Json, streams: Vec<MediaStream>, referer: &str, dub: bool) -> Server {
@@ -764,6 +804,33 @@ mod tests {
         let html = format!(r#"<select><option value="{encoded}">Server</option></select>"#);
         let config = Parser::value(r#"{"optionEmbeds":true}"#);
         assert_eq!(embeds(&html, "https://example.org/", &config), vec!["https://play.d.tube/?v=abc"]);
+    }
+
+    #[test]
+    fn series_with_numeric_suffix_is_not_an_episode() {
+        let config = config();
+        let query = Query { anilist_id: 1, mal_id: None, titles: vec!["Sample Title".into()], episode: 2.0, dub: false, language: None, fallback_language: None };
+        let html = r#"<a href="https://animepahe.ch/series/sample-title-2/">Series</a><a href="https://animepahe.ch/sample-title-episode-2-english-subbed/">Episode</a>"#;
+        assert_eq!(candidates(html, config.get("base").text(), &config, &query, true), vec!["https://animepahe.ch/series/sample-title-2/"]);
+        assert_eq!(candidates(html, config.get("base").text(), &config, &query, false), vec!["https://animepahe.ch/sample-title-episode-2-english-subbed/"]);
+    }
+
+    #[test]
+    fn multipart_players_are_deduplicated_and_restricted_to_known_hosts() {
+        let encoded = "PGlmcmFtZSBzcmM9Imh0dHBzOi8vcGxheS5kLnR1YmUvP3Y9YWJjIj48L2lmcmFtZT4=";
+        let html = format!(r#"<iframe src="https://play.d.tube/?v=abc"></iframe><iframe src="https://ads.example/player"></iframe><span onclick="putMi(this, '{encoded}');"></span>"#);
+        let config = Parser::value(r#"{"multipartEmbeds":true,"embedHosts":["play.d.tube"]}"#);
+        assert_eq!(embeds(&html, "https://example.org/", &config), vec!["https://play.d.tube/?v=abc"]);
+        let alternate_only = format!(r#"<span class="gov-the-embed" onclick="putMi(this, '{encoded}');"></span>"#);
+        assert_eq!(embeds(&alternate_only, "https://example.org/", &config), vec!["https://play.d.tube/?v=abc"]);
+    }
+
+    #[test]
+    fn episode_matching_respects_dub_and_exact_number() {
+        let config = config();
+        let query = Query { anilist_id: 1, mal_id: None, titles: vec!["Sample Title".into()], episode: 2.0, dub: true, language: None, fallback_language: None };
+        let html = r#"<a href="https://animepahe.ch/sample-title-episode-2-english-subbed/">Sub</a><a href="https://animepahe.ch/sample-title-episode-2-english-dubbed/">Dub</a><a href="https://animepahe.ch/sample-title-episode-12-english-dubbed/">Other</a>"#;
+        assert_eq!(candidates(html, config.get("base").text(), &config, &query, false), vec!["https://animepahe.ch/sample-title-episode-2-english-dubbed/"]);
     }
 }
 pub fn servers_v2(query: &Query) -> Vec<crate::ServerV2> {

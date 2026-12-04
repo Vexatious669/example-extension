@@ -1,8 +1,11 @@
 {
-  "id": "uniquestream",
-  "name": "UniqueStream",
-  "base": "https://anime.uniquestream.net",
-  "search": ["/api/v1/search?query={query}"],
-  "pages": ["/watch/", "/series/"],
-  "hosts": ["anime.uniquestream.net", "get3.mediacache.cc", "get4.mediacache.cc", "media.uniquestream.net"]
+  "id": "animepahe",
+  "name": "AnimePahe",
+  "base": "https://animepahe.ch",
+  "search": ["/?s={query}"],
+  "pages": ["/series/", "-episode-"],
+  "seriesPath": "/series/",
+  "multipartEmbeds": true,
+  "embedHosts": ["www.blogger.com", "flixcloud.cc", "megaplay.buzz"],
+  "hosts": ["animepahe.ch", "www.blogger.com", "flixcloud.cc", "megaplay.buzz"]
 }
